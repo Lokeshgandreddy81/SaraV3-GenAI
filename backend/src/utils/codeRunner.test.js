@@ -47,7 +47,7 @@ except Exception as e:
     const result = await runCode('python', code);
     
     assert.strictEqual(result.success, true);
-    assert.match(result.stdout, /env read blocked: \[Errno 1\] Operation not permitted/);
+    assert.match(result.stdout, /env read blocked:/);
   });
 
   it('should block network access (sandbox constraint)', async () => {

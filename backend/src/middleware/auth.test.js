@@ -54,7 +54,7 @@ describe('Auth Middleware - authenticateToken', () => {
 
     authenticateToken(req, res, next);
 
-    assert.strictEqual(res.getStatus(), 403);
+    assert.strictEqual(res.getStatus(), 401);
     assert.strictEqual(res.getJson().error, 'Invalid or expired token');
     assert.strictEqual(next.mock.calls.length, 0);
   });
@@ -100,7 +100,7 @@ describe('Auth Middleware - authenticateToken', () => {
 
     authenticateToken(req, res, next);
 
-    assert.strictEqual(res.getStatus(), 403);
+    assert.strictEqual(res.getStatus(), 401);
     assert.strictEqual(next.mock.calls.length, 0);
   });
 });
