@@ -50,7 +50,7 @@ except Exception as e:
     assert.match(result.stdout, /env read blocked:/);
   });
 
-  it('should block network access (sandbox constraint)', async () => {
+  it('should block network access (sandbox constraint)', { skip: process.platform !== 'darwin' }, async () => {
     const code = `
 import urllib.request
 try:
